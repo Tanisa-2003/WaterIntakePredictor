@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Water Intake Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script>
+        function clearResult() {
+            document.getElementById("steps").value = "";
+        }
+
+        function showPopup(prediction) {
+            document.getElementById("popup-text").innerHTML = 
+                "💧 Recommended Water Intake: " + prediction + " Liters 💦";
+            document.getElementById("popup").style.display = "block";
+        }
+
+        function closePopup() {
+            document.getElementById("popup").style.display = "none";
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>💧 Daily Water Intake Predictor 💧</h1>
+        <p>Enter the number of steps you walked today!</p>
+        
+        <form method="POST" id="predictForm">
+            <div class="input-group">
+                <input type="number" id="steps" name="steps" placeholder="e.g., 5000" required>
+            </div>
+            <div class="button-group">
+                <button type="submit" class="predict-btn">Predict 💡</button>
+                <button type="button" class="clear-btn" onclick="clearResult()">Clear ✖</button>
+            </div>
+        </form>
+
+        <!-- Popup Modal -->
+        <div id="popup" class="popup">
+            <div class="popup-content">
+                <span class="close" onclick="closePopup()">&times;</span>
+                <p id="popup-text"></p>
+            </div>
+        </div>
+
+        {% if prediction is not none %}
+        <script>
+            showPopup({{ prediction }});
+        </script>
+        {% endif %}
+    </div>
+</body>
+</html>
