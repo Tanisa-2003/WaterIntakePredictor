@@ -45,9 +45,8 @@ WaterIntakePredictor
 How much you have to drink water according to your footstep.
 
 📸 Screenshots
-<p align="center"> <img src="img/Home Page.jpg" width="700"> </p> 
-<p align="center"> <img src="img/2nd Page.jpg" width="700"> </p>
-<p align="center"> <img src="img/PredictorPage.jpg" width="700"> </p>
+<p align="center"> <img src="img/HomePage.jpg" width="700"> </p>
+<p align="center"> <img src="img/PredictedPage.jpg" width="700"> </p>
 
 👩‍💻 Author
 Tanisa Parui
